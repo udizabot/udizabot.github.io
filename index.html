@@ -1,7 +1,30 @@
---- layout: default title: "Home" photo: /assets/foto.jpg ---
-{% assign foto = site.static_files | where: "path", page.photo | first %} {% if foto %}Photo of {{ site.author | escape }}{% endif %}
-{{ site.author | escape }}
-My research looks at how households consume and save, with a focus on Brazil. I am particularly interested in inequality, uncertainty and consumption at retirement.
+---
+layout: default
+title: "Home"
+photo: /assets/foto.jpeg.jpeg
+---
 
-See my research
-Email me
+<style>
+  .intro { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5em; width: 100%; max-width: 46em; margin: 0 auto; box-sizing: border-box; }
+  .intro img { width: 13em; height: 13em; object-fit: cover; border-radius: 50%; margin: 0 auto; }
+  .intro div { flex: 1 1 18em; }
+  .intro h1 { font-size: 2.2em; line-height: 1.2; margin: 0 0 .5em; }
+  .intro p { text-align: left; }
+  .intro .links { display: flex; flex-wrap: wrap; gap: 1.5em; margin-top: 1.5em; }
+</style>
+
+<article class="intro">
+  {% assign foto = site.static_files | where: "path", page.photo | first %}
+  {% if foto %}
+  <img src="{{ page.photo | relative_url }}" alt="Photo of {{ site.author | escape }}">
+  {% endif %}
+
+  <div>
+    <h1>{{ site.author | escape }}</h1>
+    <p>My research looks at how households consume and save, with a focus on Brazil. I am particularly interested in inequality, uncertainty and consumption at retirement.</p>
+    <p class="links">
+      <a href="{{ '/research/' | relative_url }}">See my research</a>
+      <a href="mailto:udizabott@gmail.com">Email me</a>
+    </p>
+  </div>
+</article>
